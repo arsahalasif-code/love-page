@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>For My Life 🌎</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Poppins:wght@300;400&display=swap');
+
+        body, html {
+            margin: 0; padding: 0; width: 100%; height: 100%;
+            font-family: 'Poppins', sans-serif; background: #000; overflow-x: hidden;
+            color: white;
+        }
+
+        #overlay {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            background: linear-gradient(to bottom, #2c0000, #000000);
+            display: flex; justify-content: center; align-items: center; z-index: 1000;
+        }
+
+        .login-box {
+            background: rgba(255, 255, 255, 0.1); padding: 30px; border-radius: 20px;
+            backdrop-filter: blur(15px); border: 1px solid rgba(255,255,255,0.2);
+            text-align: center; width: 85%; max-width: 320px;
+        }
+
+        input { padding: 12px; width: 80%; border-radius: 25px; border: none; margin-top: 20px; text-align: center; font-size: 16px; outline: none; background: white; color: black; }
+
+        button.unlock-btn { margin-top: 15px; padding: 12px 35px; border-radius: 25px; border: none; background: #ff4d6d; color: white; cursor: pointer; font-weight: bold; font-size: 16px; }
+
+        #music-control {
+            position: fixed; bottom: 20px; right: 20px; z-index: 1000;
+            background: rgba(255,77,109,0.9); color: white; border: none;
+            border-radius: 50%; width: 50px; height: 50px; font-size: 20px;
+            cursor: pointer; backdrop-filter: blur(10px); display: none;
+        }
+
+        #heart-stage {
+            display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            justify-content: center; align-items: center; flex-direction: column; z-index: 500; background: #000;
+        }
+
+        .main-heart { font-size: 100px; color: #ff4d6d; cursor: pointer; animation: beat 1s infinite; filter: drop-shadow(0 0 15px #ff4d6d); }
+
+        @keyframes beat { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.2); } }
+
+        #content-stage {
+            display: none; position: relative; width: 100%; padding: 40px 15px; text-align: center; box-sizing: border-box;
+        }
+
+        .para-box {
+            max-width: 600px; margin: 0 auto; line-height: 1.8; font-size: 16px; white-space: pre-line;
+            background: rgba(15, 15, 15, 0.95); padding: 25px; border-radius: 15px; border: 1px solid #ff4d6d;
+            box-shadow: 0 0 20px rgba(255, 77, 109, 0.4); text-align: center;
+        }
+
+        .title-text { font-family: 'Dancing Script', cursive; font-size: 35px; color: #ff4d6d; margin-bottom: 20px; }
+
+        .hug-img { width: 100%; max-width: 280px; border-radius: 15px; margin: 30px 0; border: 2px solid #ff4d6d; }
+
+        #final-heart-btn { background: none; border: none; font-size: 70px; cursor: pointer; }
+
+        #final-msg {
+            display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(0,0,0,0.95); z-index: 2000; justify-content: center; align-items: center;
+            font-family: 'Dancing Script', cursive; font-size: 50px; color: #ff4d6d; text-align: center; flex-direction: column;
+        }
+
+        .particle { position: fixed; pointer-events: none; z-index: 100; animation: fall linear forwards; }
+        @keyframes fall { to { transform: translateY(100vh) rotate(360deg); opacity: 0; } }
+    </style>
+</head>
+<body>
+
+    <audio id="music" loop preload="auto">
+        <source src="https://actions.google.com/Standard_Audio/Serenity.mp3" type="audio/mpeg">
+    </audio>
+
+    <button id="music-control" onclick="toggleMusic()">⏸️</button>
+
+    <div id="overlay">
+        <div class="login-box">
+            <h2 class="title-text">For My Love 👑</h2>
+            <p>Enter Secret Code ❤️</p>
+            <input type="password" id="pass" placeholder="Password..."><br>
+            <button class="unlock-btn" onclick="checkPass()">Open</button>
+        </div>
+    </div>
+
+    <div id="heart-stage">
+        <div class="main-heart" onclick="startSurprise()">❤️</div>
+        <h2 style="color: white; margin-top: 20px; font-family: 'Dancing Script'; text-align: center; padding: 0 10px;">Click the Heart to Enter Abdul Rehman's Heart</h2>
+    </div>
+
+    <div id="content-stage">
+        <h1 class="title-text">Meri Poori Kainaat ❤️</h1>
+        <div class="para-box">
+┏━━━━━━━━━━━━━━━━┓
+♥️★For My Love★♥️
+┗━━━━━━━━━━━━━━━━┛
+....❣️🌎💍
+
+Zindagi ab tum hi ho,
+chain bhi mera dard bhi,
+meri har khushi aur meri har kami bhi tum hi ho,
+ab to bas tum hi ho 🥹🤌🏻🦋🌎❤️
+
+Tujhe chahu andaaz badal badal ke, mohabbat nahi ishq hai mera 🫵🏻😌💍🫀
+
+Tujhe yun chupa ke rakhun apni baahon mein, ek pal ke liye bhi door na karun kabhi 🫂😘♥️🪄
+
+Tu rooh mein utar gaya hai, ab agar tujhe khona pada to main zinda nahi reh paunga, tum ek ladki nahi meri poori kainaat ho 🥺🌸👀
+
+🫶🏻🌎♥️
+
+Hum tujhe yun dhoondte hain jaise log sukoon dhoondte hain 💗💋
+
+Mujhe aap se pyar hua 🎀🌼🥰
+
+In English we say: Possessiveness 🌸🌚
+But in Urdu:
+
+Mujhe mohabbat mein milawat pasand nahi,
+wo mera hai to khwab bhi mere dekhe 🫠🤌🏻👀
+
+♡__________________________________♡
+Ek khwab ko haqeeqat banana hai 🌙✨
+Har lamha tere sang bitana hai 🧸🎀🪄
+♡__________________________________♡
+
+Pata nahi kyun tum se itni mohabbat ho gayi ✨💋🫀💗
+Ke har cheez se zyada mujhe teri aadat ho gayi 🫂👀🙂
+
+♡__________________________________♡
+
+Tum bohat khaas ho mere liye 🫥🫶🏻💍
+Itne khaas ke tumhare samne baaki duniya mujhe aam lagti hai 🌍🫀
+
+♡__________________________________♡
+
+Kuch cheezein dil ko sukoon deti hain 😌🫀
+Tumhara chehra unmein sabse pehle aata hai 🙈🤌🏻✨
+
+Tum meri rooh ki awaaz ho, sirf khaas nahi bohat khaas ho 🥰🫀👑✨
+
+Yun to tujh par koi ikhtiyar nahi mera,
+magar khuda ki kasam,
+zehar lagte hain tere aas paas bhatakne wale 🫂🥹🫀🌸🦋
+
+Teri zulfein, tumhari chaal,
+teri aankhein aur unmein kajal,
+ek din humein maar hi daalein gi,
+kaise tareef karun main tumhari,
+jaan hi nikal jati hai yeh alfaaz bolte hue 💜👀🫂🌸
+
+💋⏤͟ میری محترمہ 🥹♥️
+
+My beautiful love,
+I adore you every day 🎀
+
+Dear jaan, I would love to spend a cute and happy day with you 🫀🦋🌸
+My heart can't stop thinking about you, you make every moment special 🫂🧸🫶🏻
+Let's create smiles, share hugs, and make this day ours 💍💙🤌🏻
+
+Your loving 💖
+
+🖤🌸My favorite person🌸🖤
+
+↬ نور الحیات ♥️🌻🫶🏻𝀓͢° everything 💋🫶🏻
+
+Tum meri muskurahat ki wajah ho 💙🥹
+You are the reason behind my smile 💗🫶🏻
+
+I am going crazy in your love, now I can't spend even a single moment without you 🥺
+
+Woh milte hain chand lamhon ke liye,
+hum un lamhon ko hi zindagi kehte hain 🌸
+
+Tum bohat khaas ho mere liye 🎀✨
+itne khaas ke tumhare samne baaki duniya aam lagti hai 🧸💗
+
+✰ my love 💋
+✰ my heartbeat 🫀
+✰ my soul 💗🥰
+✰ my piece 🫂
+✰ my forever 🤌🏻
+✰ my everything ♥️
+✰ my world 🌎
+✰ my lifeline 💍
+✰ my happiness 🥹
+✰ my soulmate 🫶🏻
+✰ my sunshine 🌞
+
+Mujhe mohabbat hai tum se 💐💍🌎🎀
+Tumhari har baat, har andaaz, har cheez mujhe pasand hai 👩🏻‍❤️‍👩🏻👀💍🫂💐
+
+Ye aapki leay 💋🦋
+Aap meri jaan hain 🤌🏻🥹
+Meri khushiyon ki wajah ❤️
+Meri udaasi ki dawa 🌎
+Mere dil ki dhadkan 🫀✨
+Mere dil ka sukoon ❤️‍🩹🤌🏻
+Meri zindagi ki roshni 💫
+
+Aap meri life mein bohat special hain 🫶🏻♥️
+Main aapko kabhi nahi chhor sakta
+I really love you 🥺🫂🌎🤌🏻
+        </div>
+
+        <img src="https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExNHJueXFidWp6amM0eGZ3Ymt6N3R6ZGR6Z3R6ZGR6Z3R6ZGR6Z3R6JmVwPXYxX2ludGVybmFsX2dpZl9ieV9pZCZjdD1n/PHZ7v9tfQu0o0/giphy.gif" class="hug-img">
+
+        <p style="font-family: 'Dancing Script'; font-size: 24px; color: #ff4d6d;">Click this Heart for a Surprise...</p>
+        <button id="final-heart-btn" onclick="showLove()">❤️</button>
+        <div style="height: 80px;"></div>
+    </div>
+
+    <div id="final-msg">
+        I LOVE YOU! ❤️💍
+        <div style="font-size: 25px; margin-top: 20px;">Hamesha ke liye...</div>
+    </div>
+
+    <script>
+        var audio = document.getElementById('music');
+
+        function checkPass() {
+            var val = document.getElementById('pass').value;
+            if(val === "18/14") {
+                document.getElementById('overlay').style.display = 'none';
+                document.getElementById('heart-stage').style.display = 'flex';
+                // Password daalte hi audio load karna shuru kar do
+                audio.load();
+            } else {
+                alert("Galat password hai jaan! Hint: Humari date ❤️");
+            }
+        }
+
+        function startSurprise() {
+            audio.volume = 0.8;
+            
+            // Force play logic
+            var playPromise = audio.play();
+            if (playPromise !== undefined) {
+                playPromise.then(_ => {
+                    document.getElementById('music-control').style.display = 'block';
+                }).catch(error => {
+                    // Re-try if browser blocked
+                    audio.play();
+                });
+            }
+
+            document.getElementById('heart-stage').style.display = 'none';
+            document.getElementById('content-stage').style.display = 'block';
+            setInterval(createParticle, 400);
+            window.scrollTo(0, 0);
+        }
+
+        function toggleMusic() {
+            if (audio.paused) {
+                audio.play();
+                document.getElementById('music-control').innerHTML = '⏸️';
+            } else {
+                audio.pause();
+                document.getElementById('music-control').innerHTML = '▶️';
+            }
+        }
+
+        function createParticle() {
+            var symbols = ['❤️', '🌸', '✨', '💍', '🦋'];
+            var f = document.createElement('div');
+            f.classList.add('particle');
+            f.innerHTML = symbols[Math.floor(Math.random() * symbols.length)];
+            f.style.left = Math.random() * 100 + 'vw';
+            f.style.top = '-20px';
+            f.style.fontSize = (Math.random() * 15 + 15) + 'px';
+            f.style.animationDuration = (Math.random() * 3 + 2) + 's';
+            document.body.appendChild(f);
+            setTimeout(function(){ f.remove(); }, 5000);
+        }
+
+        function showLove() {
+            document.getElementById('final-msg').style.display = 'flex';
+        }
+    </script>
+</body>
+</html>
